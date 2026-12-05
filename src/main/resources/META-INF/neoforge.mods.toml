@@ -59,16 +59,23 @@ ordering="NONE"
 side="CLIENT"
 
 [[dependencies.leylines_patches]]
-modId="singulo"
+modId="replication"
 type="optional"
-versionRange="[0.20.0,0.22)"
+versionRange="[1.21.1-1.2.8]"
 ordering="NONE"
 side="CLIENT"
 
 [[dependencies.leylines_patches]]
-modId="replication"
+modId="celestech"
 type="optional"
-versionRange="[1.21.1-1.2.8]"
+versionRange="[0.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.leylines_patches]]
+modId="sodium"
+type="optional"
+versionRange="[0.8,0.9)"
 ordering="NONE"
 side="CLIENT"
 

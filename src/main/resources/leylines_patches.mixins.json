@@ -15,8 +15,9 @@
     "ClientModernIndustrializationEnchantmentLookupMixin",
     "ClientExtendedIndustrializationEnchantmentLookupMixin",
     "TaczBackpackAmmoHudMixin",
-    "SinguloJeiNullRecipeResultMixin",
-    "ClientReplicationCreativeTabRegistryMixin"
+    "ClientReplicationCreativeTabRegistryMixin",
+    "CelestechWikiNullRecipeResultMixin",
+    "SodiumVertexBufferWriterCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1
