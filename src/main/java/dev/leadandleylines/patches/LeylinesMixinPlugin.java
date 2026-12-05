@@ -25,6 +25,8 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.CelestechWikiNullRecipeResultMixin";
     private static final String SODIUM_VERTEX_WRITER_MIXIN =
         "dev.leadandleylines.patches.mixin.SodiumVertexBufferWriterCompatMixin";
+    private static final String POINT_BLANK_HOTBAR_MIXIN =
+        "dev.leadandleylines.patches.mixin.ClientPointBlankHotbarCompatMixin";
     private static final String GUN_HUD = "com/tacz/guns/client/gui/overlay/GunHudOverlay";
     private static final String VERTEX_BUFFER_WRITER =
         "net/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter";
@@ -47,6 +49,7 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case REPLICATION_TAB_MIXIN -> mods.getModFileById("replication") != null;
             case CELESTECH_WIKI_MIXIN -> mods.getModFileById("celestech") != null;
             case SODIUM_VERTEX_WRITER_MIXIN -> mods.getModFileById("sodium") != null;
+            case POINT_BLANK_HOTBAR_MIXIN -> PointBlankHotbarCanceller.shouldBridge();
             default -> true;
         };
     }
@@ -136,6 +139,7 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
     @Override
     public void onLoad(String mixinPackage) {
         MixinCancellerRegistrar.register(new AppliedIndustrializationJadeCanceller());
+        MixinCancellerRegistrar.register(new PointBlankHotbarCanceller());
     }
 
     @Override
