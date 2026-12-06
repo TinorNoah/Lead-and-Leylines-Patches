@@ -26,7 +26,7 @@ side="BOTH"
 [[dependencies.leylines_patches]]
 modId="modern_industrialization"
 type="required"
-versionRange="[2.5.13]"
+versionRange="[2.5.14]"
 ordering="AFTER"
 side="BOTH"
 
@@ -43,20 +43,6 @@ type="required"
 versionRange="[5.0.0-neoforge]"
 ordering="AFTER"
 side="BOTH"
-
-[[dependencies.leylines_patches]]
-modId="tacz"
-type="optional"
-versionRange="[1.2.0,1.2.1)"
-ordering="NONE"
-side="CLIENT"
-
-[[dependencies.leylines_patches]]
-modId="militarybackpack"
-type="optional"
-versionRange="[2.1.0]"
-ordering="NONE"
-side="CLIENT"
 
 [[dependencies.leylines_patches]]
 modId="replication"
