@@ -14,7 +14,6 @@
   "client": [
     "ClientModernIndustrializationEnchantmentLookupMixin",
     "ClientExtendedIndustrializationEnchantmentLookupMixin",
-    "TaczBackpackAmmoHudMixin",
     "ClientReplicationCreativeTabRegistryMixin",
     "CelestechWikiNullRecipeResultMixin",
     "SodiumVertexBufferWriterCompatMixin",
