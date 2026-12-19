@@ -23,6 +23,8 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.SodiumVertexBufferWriterCompatMixin";
     private static final String POINT_BLANK_HOTBAR_MIXIN =
         "dev.leadandleylines.patches.mixin.ClientPointBlankHotbarCompatMixin";
+    private static final String APPLIED_STICKS_PICK_MIXIN =
+        "dev.leadandleylines.patches.mixin.AppliedSticksPlayerPickMixin";
     private static final String VERTEX_BUFFER_WRITER =
         "net/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter";
     private static final String VERTEX_PUSH_DESC =
@@ -36,6 +38,7 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case CELESTECH_WIKI_MIXIN -> mods.getModFileById("celestech") != null;
             case SODIUM_VERTEX_WRITER_MIXIN -> mods.getModFileById("sodium") != null;
             case POINT_BLANK_HOTBAR_MIXIN -> PointBlankHotbarCanceller.shouldBridge();
+            case APPLIED_STICKS_PICK_MIXIN -> mods.getModFileById("appliedsticks") != null;
             default -> true;
         };
     }

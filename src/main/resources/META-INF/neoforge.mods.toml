@@ -65,5 +65,12 @@ versionRange="[0.8,0.9)"
 ordering="NONE"
 side="CLIENT"
 
+[[dependencies.leylines_patches]]
+modId="appliedsticks"
+type="optional"
+versionRange="[1.2.1]"
+ordering="NONE"
+side="BOTH"
+
 [[mixins]]
 config="leylines_patches.mixins.json"
