@@ -9,7 +9,8 @@
     "ExtendedIndustrializationEnchantmentLookupMixin",
     "EpicFightDefaultItemsPassMixin",
     "DefaultItemsPassAttributeFallbackMixin",
-    "DefaultItemsPassEnchantmentFallbackMixin"
+    "DefaultItemsPassEnchantmentFallbackMixin",
+    "AppliedSticksPlayerPickMixin"
   ],
   "client": [
     "ClientModernIndustrializationEnchantmentLookupMixin",
