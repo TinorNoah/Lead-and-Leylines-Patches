@@ -21,6 +21,8 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.SodiumVertexBufferWriterCompatMixin";
     private static final String APPLIED_STICKS_PICK_MIXIN =
         "dev.leadandleylines.patches.mixin.AppliedSticksPlayerPickMixin";
+    private static final String TACZ_PACK_UPGRADER_MIXIN =
+        "dev.leadandleylines.patches.mixin.TaczPackUpgraderRecipeDirMixin";
     private static final String VERTEX_BUFFER_WRITER =
         "net/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter";
     private static final String VERTEX_PUSH_DESC =
@@ -33,6 +35,7 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case REPLICATION_TAB_MIXIN -> mods.getModFileById("replication") != null;
             case SODIUM_VERTEX_WRITER_MIXIN -> mods.getModFileById("sodium") != null;
             case APPLIED_STICKS_PICK_MIXIN -> mods.getModFileById("appliedsticks") != null;
+            case TACZ_PACK_UPGRADER_MIXIN -> mods.getModFileById("taczpackupgrader") != null;
             default -> true;
         };
     }
