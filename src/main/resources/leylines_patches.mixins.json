@@ -11,7 +11,9 @@
     "DefaultItemsPassAttributeFallbackMixin",
     "DefaultItemsPassEnchantmentFallbackMixin",
     "AppliedSticksPlayerPickMixin",
-    "TaczPackUpgraderRecipeDirMixin"
+    "TaczPackUpgraderRecipeDirMixin",
+    "PatakosBossesConfigPathMixin",
+    "TacticalBreachingGunshotLogMixin"
   ],
   "client": [
     "ClientModernIndustrializationEnchantmentLookupMixin",
@@ -19,7 +21,10 @@
     "ClientReplicationCreativeTabRegistryMixin",
     "SodiumVertexBufferWriterCompatMixin",
     "ClientBlockAtlasSpriteCapMixin",
-    "ClientKryzenthCapeLayerMixin"
+    "ClientKryzenthCapeLayerMixin",
+    "ClientMoreCullingLazyShapeCacheMixin",
+    "ClientTacticalBreachingHeatGuardMixin",
+    "ClientIrisSkipBlocksSpecularMixin"
   ],
   "server": [
     "ServerKryzenthRoyalArmorMixin"
