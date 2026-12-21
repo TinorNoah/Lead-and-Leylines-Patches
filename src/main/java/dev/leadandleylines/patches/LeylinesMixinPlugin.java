@@ -27,6 +27,16 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.ServerKryzenthRoyalArmorMixin";
     private static final String KRYZENTH_CAPE_LAYER_MIXIN =
         "dev.leadandleylines.patches.mixin.ClientKryzenthCapeLayerMixin";
+    private static final String MORECULLING_LAZY_SHAPE_MIXIN =
+        "dev.leadandleylines.patches.mixin.ClientMoreCullingLazyShapeCacheMixin";
+    private static final String PATAKOS_CONFIG_PATH_MIXIN =
+        "dev.leadandleylines.patches.mixin.PatakosBossesConfigPathMixin";
+    private static final String TACTICAL_BREACHING_HEAT_MIXIN =
+        "dev.leadandleylines.patches.mixin.ClientTacticalBreachingHeatGuardMixin";
+    private static final String TACTICAL_BREACHING_LOG_MIXIN =
+        "dev.leadandleylines.patches.mixin.TacticalBreachingGunshotLogMixin";
+    private static final String IRIS_SKIP_SPECULAR_MIXIN =
+        "dev.leadandleylines.patches.mixin.ClientIrisSkipBlocksSpecularMixin";
     private static final String APPEND_HOVER_TEXT_DESC =
         "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V";
     private static final String VERTEX_BUFFER_WRITER =
@@ -44,6 +54,11 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case TACZ_PACK_UPGRADER_MIXIN -> mods.getModFileById("taczpackupgrader") != null;
             case KRYZENTH_ROYAL_ARMOR_MIXIN -> mods.getModFileById("kryzenth") != null;
             case KRYZENTH_CAPE_LAYER_MIXIN -> mods.getModFileById("kryzenth") != null;
+            case MORECULLING_LAZY_SHAPE_MIXIN -> mods.getModFileById("moreculling") != null;
+            case PATAKOS_CONFIG_PATH_MIXIN -> mods.getModFileById("patakos_bosses") != null;
+            case TACTICAL_BREACHING_HEAT_MIXIN -> mods.getModFileById("tacz_tactical_breaching") != null;
+            case TACTICAL_BREACHING_LOG_MIXIN -> mods.getModFileById("tacz_tactical_breaching") != null;
+            case IRIS_SKIP_SPECULAR_MIXIN -> mods.getModFileById("iris") != null;
             default -> true;
         };
     }

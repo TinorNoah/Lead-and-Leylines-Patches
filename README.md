@@ -19,6 +19,10 @@ This is not a general-purpose mod or a place for speculative workarounds. Prefer
 | Oversized `blocks.png-atlas` sprite downscaling | A handful of mods (both open-licensed and ARR, including `CelesTech`, `Superb Warfare`, `Infinity Gauntlet Core`, `Patako's Bosses`, `Kryzenth`, `Create: Cola Factory`, and `Point Blank`) ship `256px`–`2560px` block/item frames, pinning `blocks.png-atlas` at the macOS / OpenGL 4.1 `16384×16384` hard ceiling (~1.33 GB shaders OFF / ~2.66 GB ON). Also `rep_ae2_bridge` cancels `SpriteLoader.loadAndStitch()` at `HEAD` and calls `SpriteResourceLoader.create()` directly, so `0.2.11`'s `loadAndStitch` wrap was bypassed. | Client-only `@ModifyVariable` on `SpriteLoader.stitch(List<SpriteContents>, int, Executor)` at `HEAD` for `TextureAtlas.LOCATION_BLOCKS` only (`0.2.12`+): any plain `SpriteContents` frame larger than `leylines.maxBlockAtlasSpriteSize` (default `128` as of `0.2.13`; `<= 0` disables) with `min(w, h) > 32` (preserving skinny fluid/blade strips such as `16×512` and `32×1024`) is downscaled by the smallest power-of-2 factor using alpha-weighted box averaging per frame (no dark halos, no cross-frame animation bleed) and original `SpriteContents` is closed immediately before stitching. Logs one summary line on `stitch` return. | Client | Minecraft / NeoForge `SpriteLoader.stitch`. No third-party PNGs are modified or redistributed. |
 | Kryzenth `2.0.1` `DEDICATED_SERVER` `LocalPlayer` crash | Common item class `com.kryzenth.royal.RoyalArmorItem.appendHoverText` references `Minecraft.getInstance().player` (`LocalPlayer`), crashing `DEDICATED_SERVER` during `RegisterEvent`. | Server-only marker Mixin triggers `LeylinesMixinPlugin.preApply` to stub `appendHoverText` with a bare `RETURN` on dedicated servers. Client and singleplayer tooltips stay untouched. | Server | Optional dependency `kryzenth` `[2.0.1]` (`0.2.13`). |
 | Kryzenth `2.0.1` client `f_115291_` SRG field lookup | `com.kryzenth.client.BackArmorCapeLayer.install(PlayerRenderer)` passes hardcoded Forge 1.20.1 SRG field name `"f_115291_"` to `ObfuscationReflectionHelper.getPrivateValue`, crashing `EntityRenderersEvent$AddLayers` on NeoForge 1.21.1. | Client-only `@ModifyArg` on `ObfuscationReflectionHelper.getPrivateValue` index `2` replaces `"f_115291_"` with Mojmap `"layers"`. | Client | Optional dependency `kryzenth` `[2.0.1]` (`0.2.13`). |
+| MoreCulling × ModernFix eager shape-cache reload stall | MoreCulling `1.0.11` iterates `Block.BLOCK_STATE_REGISTRY` calling `moreculling$initShapeCache()` on every resource reload, defeating ModernFix `dynamic_resources` (`2,131` `BlockStateModelLoader` warnings, `~25–29 s` reload stall, and extra live heap). | Client-only Mixin on `BlockBehaviour$BlockStateBase` (`priority = 1500`) turns external `moreculling$initShapeCache()` calls into cheap invalidations (`leylines$cullShapeReady = false`) and lazily initializes on first `moreculling$getFaceCullingShape()` query under per-state `synchronized` double-checked locking. | Client | Optional (`moreculling` loaded, `0.2.14`). |
+| Patako's Bosses `1.3.24` `patakos_bosses.toml` rewrite loop | `dev.alberto.patakos_bosses.DivineMap.<clinit>` passes `List.of("botin.fijo")` instead of `List.of("botin", "fijo")` to `ModConfigSpec.Builder.defineListAllowEmpty`, causing `ConfigTracker` to treat `patakos_bosses.toml` as invalid and rewrite it every ~2 s on `FileWatcher` (`87×` during a 4-min boot). | Common `@ModifyArg` on `DivineMap.<clinit>` replaces `List.of("botin.fijo")` with `List.of("botin", "fijo")`. | Both | Optional (`patakos_bosses` loaded, `0.2.14`). |
+| TaCZ Tactical Breaching `1.0.7` unloaded weapon-heat config & gunshot log spam | `ClientWeaponHeatHandler.tick()` calls `ENABLE_WEAPON_HEAT.get()` before checking `SPEC.isLoaded()`, and `DistantGunshotHandler.handleGunEvent()` hardcodes `LOGGER.info` lines per shot regardless of `distantGunshotDebugLogging`. | Client `@WrapOperation` returns `Boolean.FALSE` if `BallisticBlockConfig.SPEC` is unloaded; common `@WrapOperation` gates all 3 `LOGGER.info` overloads inside `handleGunEvent` behind `DistantGunshotHandler.debugEnabled()`. | Client / Both | Optional (`tacz_tactical_breaching` loaded, `0.2.14`). |
+| Iris `blocks.png-atlas` specular PBR atlas VRAM cost | Only `220` sprites across 4 mods ship `_s.png` specular maps, forcing Iris to allocate an entire second `16384×8192` `specularAtlas` (`~682 MiB` VRAM/unified RAM) whenever shaders are enabled. | Client `@WrapOperation` on `AtlasPBRLoader.createPBRSprite` skips `PBRType.SPECULAR` for `TextureAtlas.LOCATION_BLOCKS` (`-Dleylines.skipBlocksSpecularAtlas=false` restores specular maps). | Client | Optional (`iris` loaded, `0.2.14`). |
 
 ### Resolved / removed fixes
 
@@ -47,6 +51,11 @@ Implementation:
 - `src/main/java/dev/leadandleylines/patches/mixin/ClientBlockAtlasSpriteCapMixin.java` — client-only `SpriteLoader` Mixin capping `blocks.png-atlas` frames to `<= 128px` (narrow-strip guard `<= 32px`, configurable via `-Dleylines.maxBlockAtlasSpriteSize`) and logging stitched dimensions.
 - `src/main/java/dev/leadandleylines/patches/mixin/ServerKryzenthRoyalArmorMixin.java` — server-only marker Mixin triggering `LeylinesMixinPlugin.preApply` to stub `RoyalArmorItem.appendHoverText`.
 - `src/main/java/dev/leadandleylines/patches/mixin/ClientKryzenthCapeLayerMixin.java` — client-only `@ModifyArg` translating Kryzenth's hardcoded `"f_115291_"` field lookup to `"layers"`.
+- `src/main/java/dev/leadandleylines/patches/mixin/ClientMoreCullingLazyShapeCacheMixin.java` — client-only lazy initialization wrapper for MoreCulling's `moreculling$initShapeCache()` / `moreculling$getFaceCullingShape()`.
+- `src/main/java/dev/leadandleylines/patches/mixin/PatakosBossesConfigPathMixin.java` — common `@ModifyArg` splitting `"botin.fijo"` into `List.of("botin", "fijo")` in `DivineMap.<clinit>`.
+- `src/main/java/dev/leadandleylines/patches/mixin/ClientTacticalBreachingHeatGuardMixin.java` — client-only `BallisticBlockConfig.SPEC.isLoaded()` guard on `ClientWeaponHeatHandler.tick()`.
+- `src/main/java/dev/leadandleylines/patches/mixin/TacticalBreachingGunshotLogMixin.java` — common `@WrapOperation` gating `DistantGunshotHandler.handleGunEvent` `LOGGER.info` calls behind `debugEnabled()`.
+- `src/main/java/dev/leadandleylines/patches/mixin/ClientIrisSkipBlocksSpecularMixin.java` — client-only `@WrapOperation` skipping `SPECULAR` PBR sprite creation on `blocks.png-atlas` (override with `-Dleylines.skipBlocksSpecularAtlas=false`).
 - `src/main/resources/leylines_patches.mixins.json` — common and client Mixin registration.
 - `src/main/resources/META-INF/neoforge.mods.toml` — Minecraft, NeoForge, and exact MI and EI version requirements.
 
@@ -191,6 +200,21 @@ A successful Gradle build or clean server boot proves neither that Mixin applied
   - `Created: 16384x8192x4 minecraft:textures/atlas/blocks.png-atlas`
   - Reached main menu (`Game took 230.391 seconds to start`) with zero `StitcherException`, `UnableToFindFieldException`, `MixinApplyError`, or `FATAL` errors.
 - **Unverified visually in world:** inspect downscaled sprites and Kryzenth cape rendering in-game.
+
+### Validation status — 2026-12-21 (MoreCulling lazy cache, Patako's config path, Tactical Breaching guards, Iris specular skip, `0.2.14`)
+
+- Gradle build passed on NeoForge `21.1.268` (`leylines-patches-0.2.14.jar`, SHA-256 `0ba4328056dd1c898dee47d2fc3f6ffbea196b265cef278b1b21371eaf8f8328`).
+- **Dedicated-server smoke test (`dist/_smoke-test`, `java21_g1gc`):** passed (`Done (13.096s)!`, wall `117.4s`), `0` `MixinApplyError`/`InvalidInjectionException`, `0` `FATAL`, `0` `patakos_bosses.toml is not correct` warnings (clean `[botin]` → `fijo` generated with zero `.bak` files).
+- **Real Prism client title-screen boot (`673` mods, `8192 MiB`, `8M` G1GC):**
+  - `Game took 202.278 seconds to start` (down from **`230.391 s`** on `0.2.13`, **`-28.1 s` faster**).
+  - `BlockStateModelLoader` warnings: **`0`** (down from **`2,131`**).
+  - `patakos_bosses.toml is not correct` warnings: **`0`** (down from **`87`**).
+  - `MixinApplyError` / `InvalidInjectionException` / `FATAL`: **`0`**.
+  - Live heap after `jcmd GC.run`: **`6,634,755K` (`~6.33 GiB`)**.
+- **Real Prism client singleplayer load (`673` mods, `10240 MiB`, `java21_g1gc`):**
+  - Eliminated the `8192 MiB` Full GC thrashing wall (`4` Full GCs vs `55–61` at `8192 MiB`; `Check Engine: using 8772 MB of 10240 MB after loading`).
+  - Overworld pipeline, `ChunkBuilder` (4 workers), `flywheel` (4 workers), and player login completed with `0` Mixin errors, `0` `FATAL`, `0` `BlockStateModelLoader` warnings, and `0` `patakos_bosses.toml` warnings.
+- **Unverified visually in game:** shaders-ON Iris run (to confirm `ClientIrisSkipBlocksSpecularMixin` skips `specularAtlas` cleanly with no visual regressions) and dense-base culling / gunshot log suppression during active combat remain open.
 
 ## Adding a future fix
 
