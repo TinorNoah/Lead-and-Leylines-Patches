@@ -17,7 +17,8 @@
     "ClientModernIndustrializationEnchantmentLookupMixin",
     "ClientExtendedIndustrializationEnchantmentLookupMixin",
     "ClientReplicationCreativeTabRegistryMixin",
-    "SodiumVertexBufferWriterCompatMixin"
+    "SodiumVertexBufferWriterCompatMixin",
+    "ClientBlockAtlasSpriteCapMixin"
   ],
   "injectors": {
     "defaultRequire": 1
