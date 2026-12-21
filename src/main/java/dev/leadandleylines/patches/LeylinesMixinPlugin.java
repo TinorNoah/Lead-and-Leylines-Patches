@@ -23,6 +23,12 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.AppliedSticksPlayerPickMixin";
     private static final String TACZ_PACK_UPGRADER_MIXIN =
         "dev.leadandleylines.patches.mixin.TaczPackUpgraderRecipeDirMixin";
+    private static final String KRYZENTH_ROYAL_ARMOR_MIXIN =
+        "dev.leadandleylines.patches.mixin.ServerKryzenthRoyalArmorMixin";
+    private static final String KRYZENTH_CAPE_LAYER_MIXIN =
+        "dev.leadandleylines.patches.mixin.ClientKryzenthCapeLayerMixin";
+    private static final String APPEND_HOVER_TEXT_DESC =
+        "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V";
     private static final String VERTEX_BUFFER_WRITER =
         "net/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter";
     private static final String VERTEX_PUSH_DESC =
@@ -36,6 +42,8 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case SODIUM_VERTEX_WRITER_MIXIN -> mods.getModFileById("sodium") != null;
             case APPLIED_STICKS_PICK_MIXIN -> mods.getModFileById("appliedsticks") != null;
             case TACZ_PACK_UPGRADER_MIXIN -> mods.getModFileById("taczpackupgrader") != null;
+            case KRYZENTH_ROYAL_ARMOR_MIXIN -> mods.getModFileById("kryzenth") != null;
+            case KRYZENTH_CAPE_LAYER_MIXIN -> mods.getModFileById("kryzenth") != null;
             default -> true;
         };
     }
@@ -44,7 +52,20 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
     public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
         if (mixinClassName.equals(SODIUM_VERTEX_WRITER_MIXIN)) {
             bridgeSodiumVertexBufferWriter(targetClass);
+        } else if (mixinClassName.equals(KRYZENTH_ROYAL_ARMOR_MIXIN)) {
+            stubAppendHoverText(targetClass);
         }
+    }
+
+    private static void stubAppendHoverText(ClassNode targetClass) {
+        MethodNode method = findMethod(targetClass, "appendHoverText", APPEND_HOVER_TEXT_DESC);
+        if (method == null) return;
+        method.instructions.clear();
+        if (method.tryCatchBlocks != null) method.tryCatchBlocks.clear();
+        if (method.localVariables != null) method.localVariables.clear();
+        method.instructions.add(new InsnNode(Opcodes.RETURN));
+        method.maxStack = 0;
+        method.maxLocals = 5;
     }
 
     private static void bridgeSodiumVertexBufferWriter(ClassNode targetClass) {
