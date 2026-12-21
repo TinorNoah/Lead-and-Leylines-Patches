@@ -18,7 +18,11 @@
     "ClientExtendedIndustrializationEnchantmentLookupMixin",
     "ClientReplicationCreativeTabRegistryMixin",
     "SodiumVertexBufferWriterCompatMixin",
-    "ClientBlockAtlasSpriteCapMixin"
+    "ClientBlockAtlasSpriteCapMixin",
+    "ClientKryzenthCapeLayerMixin"
+  ],
+  "server": [
+    "ServerKryzenthRoyalArmorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

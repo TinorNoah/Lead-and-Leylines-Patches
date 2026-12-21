@@ -6,7 +6,8 @@ package dev.leadandleylines.patches;
  * Pixel integers use Minecraft NativeImage RGBA (little-endian ABGR) layout.
  */
 public final class BlockAtlasSpriteDownscaler {
-    public static final int DEFAULT_MAX_FRAME_SIZE = 256;
+    public static final int DEFAULT_MAX_FRAME_SIZE = 128;
+    public static final int NARROW_STRIP_MIN_DIM = 32;
     public static final String MAX_FRAME_SIZE_PROPERTY = "leylines.maxBlockAtlasSpriteSize";
 
     private BlockAtlasSpriteDownscaler() {}
@@ -25,6 +26,10 @@ public final class BlockAtlasSpriteDownscaler {
 
     public static int computeScaleFactor(int frameWidth, int frameHeight, int maxDim) {
         if (maxDim <= 0 || frameWidth <= 0 || frameHeight <= 0) {
+            return 1;
+        }
+        // Preserve skinny fluid/blade strips (e.g. 16x512, 32x1024) so width never collapses to a few pixels.
+        if (Math.min(frameWidth, frameHeight) <= NARROW_STRIP_MIN_DIM) {
             return 1;
         }
         int largest = Math.max(frameWidth, frameHeight);
@@ -107,19 +112,26 @@ public final class BlockAtlasSpriteDownscaler {
     }
 
     public static void main(String[] args) {
-        // 1. 2048x2048 -> 256x256 (scale 8)
-        int s1 = computeScaleFactor(2048, 2048, 256);
-        assert s1 == 8 : "expected scale 8, got " + s1;
-        assert 2048 / s1 == 256;
+        // 1. 2048x2048 -> 128x128 (scale 16) and 256x256 -> 128x128 (scale 2)
+        int s1 = computeScaleFactor(2048, 2048, 128);
+        assert s1 == 16 : "expected scale 16, got " + s1;
+        assert 2048 / s1 == 128;
+        int s1b = computeScaleFactor(256, 256, 128);
+        assert s1b == 2 : "expected scale 2, got " + s1b;
+        assert 256 / s1b == 128;
 
-        // 2. Non-POT 1542x822 -> 192x102 (scale 8)
-        int s2 = computeScaleFactor(1542, 822, 256);
-        assert s2 == 8 : "expected scale 8, got " + s2;
-        assert 1542 / s2 == 192 && 822 / s2 == 102;
+        // 2. Non-POT 1542x822 -> 96x51 (scale 16)
+        int s2 = computeScaleFactor(1542, 822, 128);
+        assert s2 == 16 : "expected scale 16, got " + s2;
+        assert 1542 / s2 == 96 && 822 / s2 == 51;
+
+        // Narrow-strip guard: preserve skinny fluid/blade strips
+        assert computeScaleFactor(32, 1024, 128) == 1 : "32x1024 strip must not be crushed";
+        assert computeScaleFactor(16, 512, 128) == 1 : "16x512 strip must not be crushed";
 
         // Disabled / no-op cases
         assert computeScaleFactor(2048, 2048, 0) == 1;
-        assert computeScaleFactor(256, 256, 256) == 1;
+        assert computeScaleFactor(128, 128, 128) == 1;
 
         // 3. Animated strip 512x1024 (2 frames: frame 0 solid red, frame 1 solid blue) -> zero bleed
         int fw = 512;
