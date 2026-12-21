@@ -10,7 +10,8 @@
     "EpicFightDefaultItemsPassMixin",
     "DefaultItemsPassAttributeFallbackMixin",
     "DefaultItemsPassEnchantmentFallbackMixin",
-    "AppliedSticksPlayerPickMixin"
+    "AppliedSticksPlayerPickMixin",
+    "TaczPackUpgraderRecipeDirMixin"
   ],
   "client": [
     "ClientModernIndustrializationEnchantmentLookupMixin",

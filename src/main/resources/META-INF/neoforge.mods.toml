@@ -65,5 +65,12 @@ versionRange="[1.2.1]"
 ordering="NONE"
 side="BOTH"
 
+[[dependencies.leylines_patches]]
+modId="taczpackupgrader"
+type="optional"
+versionRange="[2.1.3]"
+ordering="NONE"
+side="BOTH"
+
 [[mixins]]
 config="leylines_patches.mixins.json"
