@@ -16,9 +16,7 @@
     "ClientModernIndustrializationEnchantmentLookupMixin",
     "ClientExtendedIndustrializationEnchantmentLookupMixin",
     "ClientReplicationCreativeTabRegistryMixin",
-    "CelestechWikiNullRecipeResultMixin",
-    "SodiumVertexBufferWriterCompatMixin",
-    "ClientPointBlankHotbarCompatMixin"
+    "SodiumVertexBufferWriterCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1
