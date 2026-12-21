@@ -40,7 +40,7 @@ side="BOTH"
 [[dependencies.leylines_patches]]
 modId="er_animations"
 type="required"
-versionRange="[5.0.0-neoforge]"
+versionRange="[6.1.1-neoforge]"
 ordering="AFTER"
 side="BOTH"
 
@@ -48,13 +48,6 @@ side="BOTH"
 modId="replication"
 type="optional"
 versionRange="[1.21.1-1.2.8]"
-ordering="NONE"
-side="CLIENT"
-
-[[dependencies.leylines_patches]]
-modId="celestech"
-type="optional"
-versionRange="[0.1,)"
 ordering="NONE"
 side="CLIENT"
 
