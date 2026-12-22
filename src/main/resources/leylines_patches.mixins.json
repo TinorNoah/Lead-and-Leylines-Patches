@@ -10,10 +10,10 @@
     "EpicFightDefaultItemsPassMixin",
     "DefaultItemsPassAttributeFallbackMixin",
     "DefaultItemsPassEnchantmentFallbackMixin",
-    "AppliedSticksPlayerPickMixin",
     "TaczPackUpgraderRecipeDirMixin",
     "PatakosBossesConfigPathMixin",
-    "TacticalBreachingGunshotLogMixin"
+    "TacticalBreachingGunshotLogMixin",
+    "FluidThrottleServerLevelMixin"
   ],
   "client": [
     "ClientModernIndustrializationEnchantmentLookupMixin",

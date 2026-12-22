@@ -19,8 +19,6 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.ClientReplicationCreativeTabRegistryMixin";
     private static final String SODIUM_VERTEX_WRITER_MIXIN =
         "dev.leadandleylines.patches.mixin.SodiumVertexBufferWriterCompatMixin";
-    private static final String APPLIED_STICKS_PICK_MIXIN =
-        "dev.leadandleylines.patches.mixin.AppliedSticksPlayerPickMixin";
     private static final String TACZ_PACK_UPGRADER_MIXIN =
         "dev.leadandleylines.patches.mixin.TaczPackUpgraderRecipeDirMixin";
     private static final String KRYZENTH_ROYAL_ARMOR_MIXIN =
@@ -50,7 +48,6 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         return switch (mixinClassName) {
             case REPLICATION_TAB_MIXIN -> mods.getModFileById("replication") != null;
             case SODIUM_VERTEX_WRITER_MIXIN -> mods.getModFileById("sodium") != null;
-            case APPLIED_STICKS_PICK_MIXIN -> mods.getModFileById("appliedsticks") != null;
             case TACZ_PACK_UPGRADER_MIXIN -> mods.getModFileById("taczpackupgrader") != null;
             case KRYZENTH_ROYAL_ARMOR_MIXIN -> mods.getModFileById("kryzenth") != null;
             case KRYZENTH_CAPE_LAYER_MIXIN -> mods.getModFileById("kryzenth") != null;
