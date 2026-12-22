@@ -59,13 +59,6 @@ ordering="NONE"
 side="CLIENT"
 
 [[dependencies.leylines_patches]]
-modId="appliedsticks"
-type="optional"
-versionRange="[1.2.1]"
-ordering="NONE"
-side="BOTH"
-
-[[dependencies.leylines_patches]]
 modId="taczpackupgrader"
 type="optional"
 versionRange="[2.1.3]"

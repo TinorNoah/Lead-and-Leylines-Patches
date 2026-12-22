@@ -6,6 +6,7 @@ plugins {
 repositories {
     maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url = 'https://maven.bawnorton.com/releases' }
+    maven { url = 'https://cursemaven.com' }
 }
 
 def minecraftVersion = providers.gradleProperty('minecraftVersion').orNull
@@ -54,6 +55,10 @@ dependencies {
             prefer '0.3.9'
         }
     }
+    compileOnly 'curse.maven:applied-energistics-2-223794:9676922'
+    compileOnly 'curse.maven:construction-sticks-1156098:10062952'
+    compileOnly 'curse.maven:ftb-chunks-forge-314906:10122163'
+    compileOnly 'curse.maven:ftb-library-forge-404465:10116940'
 }
 
 processResources {
