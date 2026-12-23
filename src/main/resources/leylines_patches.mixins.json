@@ -13,7 +13,9 @@
     "TaczPackUpgraderRecipeDirMixin",
     "PatakosBossesConfigPathMixin",
     "TacticalBreachingGunshotLogMixin",
-    "FluidThrottleServerLevelMixin"
+    "FluidThrottleServerLevelMixin",
+    "CreateCollisionAxisMixin",
+    "JustDireThingsMachineDropMixin"
   ],
   "client": [
     "ClientModernIndustrializationEnchantmentLookupMixin",
