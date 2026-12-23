@@ -72,5 +72,12 @@ versionRange="[2.0.1]"
 ordering="NONE"
 side="BOTH"
 
+[[dependencies.leylines_patches]]
+modId="singulo_arsenal"
+type="optional"
+versionRange="[0.4.2]"
+ordering="NONE"
+side="CLIENT"
+
 [[mixins]]
 config="leylines_patches.mixins.json"

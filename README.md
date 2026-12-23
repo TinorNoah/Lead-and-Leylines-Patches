@@ -24,6 +24,7 @@ This is not a general-purpose mod or a place for speculative workarounds. Prefer
 | Patako's Bosses `1.3.24` `patakos_bosses.toml` rewrite loop | `dev.alberto.patakos_bosses.DivineMap.<clinit>` passes `List.of("botin.fijo")` instead of `List.of("botin", "fijo")` to `ModConfigSpec.Builder.defineListAllowEmpty`, causing `ConfigTracker` to treat `patakos_bosses.toml` as invalid and rewrite it every ~2 s on `FileWatcher` (`87×` during a 4-min boot). | Common `@ModifyArg` on `DivineMap.<clinit>` replaces `List.of("botin.fijo")` with `List.of("botin", "fijo")`. | Both | Optional (`patakos_bosses` loaded, `0.2.14`). |
 | TaCZ Tactical Breaching `1.0.7` unloaded weapon-heat config & gunshot log spam | `ClientWeaponHeatHandler.tick()` calls `ENABLE_WEAPON_HEAT.get()` before checking `SPEC.isLoaded()`, and `DistantGunshotHandler.handleGunEvent()` hardcodes `LOGGER.info` lines per shot regardless of `distantGunshotDebugLogging`. | Client `@WrapOperation` returns `Boolean.FALSE` if `BallisticBlockConfig.SPEC` is unloaded; common `@WrapOperation` gates all 3 `LOGGER.info` overloads inside `handleGunEvent` behind `DistantGunshotHandler.debugEnabled()`. | Client / Both | Optional (`tacz_tactical_breaching` loaded, `0.2.14`). |
 | Iris `blocks.png-atlas` specular PBR atlas VRAM cost | Only `220` sprites across 4 mods ship `_s.png` specular maps, forcing Iris to allocate an entire second `16384×8192` `specularAtlas` (`~682 MiB` VRAM/unified RAM) whenever shaders are enabled. | Client `@WrapOperation` on `AtlasPBRLoader.createPBRSprite` skips `PBRType.SPECULAR` for `TextureAtlas.LOCATION_BLOCKS` (`-Dleylines.skipBlocksSpecularAtlas=false` restores specular maps). | Client | Optional (`iris` loaded, `0.2.14`). |
+| Singulo Arsenal `0.4.2` JEI null recipe result crash | On `ClientTickEvent.Post` after joining a world with JEI loaded, `ArsenalJeiPlugin.makesRailgun` (`ArsenalJeiPlugin.java:101`) calls `Recipe.getResultItem(HolderLookup.Provider).is(...)` with no null check, crashing the client when any modded recipe returns `null`. | Client `@WrapOperation` on `Recipe.getResultItem` inside `ArsenalJeiPlugin.makesRailgun` returns `ItemStack.EMPTY` when `original.call(...)` is `null`. | Client | Optional dependency `singulo_arsenal` `[0.4.2]` (`0.2.16`). |
 
 ### Resolved / removed fixes
 
@@ -61,6 +62,7 @@ Implementation:
 - `src/main/java/dev/leadandleylines/patches/mixin/ClientTacticalBreachingHeatGuardMixin.java` — client-only `BallisticBlockConfig.SPEC.isLoaded()` guard on `ClientWeaponHeatHandler.tick()`.
 - `src/main/java/dev/leadandleylines/patches/mixin/TacticalBreachingGunshotLogMixin.java` — common `@WrapOperation` gating `DistantGunshotHandler.handleGunEvent` `LOGGER.info` calls behind `debugEnabled()`.
 - `src/main/java/dev/leadandleylines/patches/mixin/ClientIrisSkipBlocksSpecularMixin.java` — client-only `@WrapOperation` skipping `SPECULAR` PBR sprite creation on `blocks.png-atlas` (override with `-Dleylines.skipBlocksSpecularAtlas=false`).
+- `src/main/java/dev/leadandleylines/patches/mixin/ClientSinguloArsenalJeiNullResultMixin.java` — client-only `@WrapOperation` turning null `Recipe.getResultItem(...)` returns into `ItemStack.EMPTY` inside Singulo Arsenal `0.4.2`'s `ArsenalJeiPlugin.makesRailgun`.
 - `src/main/resources/leylines_patches.mixins.json` — common and client Mixin registration.
 - `src/main/resources/META-INF/neoforge.mods.toml` — Minecraft, NeoForge, and exact MI and EI version requirements.
 
@@ -228,6 +230,12 @@ A successful Gradle build or clean server boot proves neither that Mixin applied
 - `javap -p -c` confirmed `ServerLevel.tickFluid` invokes `FluidState.tick(Level, BlockPos)` matching `FluidThrottleServerLevelMixin`.
 - **Full dedicated-server smoke benchmark (`docs/smoke-runs/2026-12-22T163321Z.md`, `574` server jars):** passed (`Boot 126.1s`, `Spawn 490 ms`, `Pregen 18.2s`, `289` chunks, `15.911` CPS, `Mid-gen 20.0 TPS / 21.4 MSPT`, `Post-gen 20.0 TPS / 5.5 MSPT`, `0` Can't keep up, `0` `MixinApplyError`/`InvalidInjectionException`/`FATAL`/`NoClassDefFoundError`/`[RL FIX]`). Confirmed `Lead and Leylines Patches 0.2.15 (leylines_patches)` loaded and `taczruntimecompat`, `infected_ore_info`, `appliedsticks`, `fluidium`, `duplicationless` are absent.
 - **Unverified in game:** client Prism test for AE2-linked Construction Stick Shift tooltip & blue preview highlight, client-side `infected_ore_info` Jade disguise, and Armageddon resource reload without `taczruntimecompat` (before deciding whether to drop `lead-leylines-armageddon-models`).
+
+### Validation status — 2026-12-23 (Singulo Arsenal JEI null-result guard, `0.2.16`)
+
+- Reproduced on Prism client (`crash-2026-12-22_23.01.33-client.txt`, `Singulo-Arsenal-0.4.2-1.21.1N.jar`): `NullPointerException` in `ArsenalJeiPlugin.makesRailgun:101` during `ClientTickEvent.Post` / `reconcile`. Confirmed `0.4.2` is the latest 1.21.1 NeoForge release on CurseForge (`1793647`).
+- Gradle build passed on NeoForge `21.1.268` (`leylines-patches-0.2.16.jar`, SHA-256 `2887921e4c7cd791b56661fab86583b258d6b931b67d67f940944dbb833a8052`).
+- **Pending live verification:** real Prism client boot into `BenchWorld` past JEI load (to confirm `ClientSinguloArsenalJeiNullResultMixin` prevents the `ArsenalJeiPlugin` crash).
 
 ## Adding a future fix
 
