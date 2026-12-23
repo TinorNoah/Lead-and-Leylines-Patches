@@ -24,7 +24,8 @@
     "ClientKryzenthCapeLayerMixin",
     "ClientMoreCullingLazyShapeCacheMixin",
     "ClientTacticalBreachingHeatGuardMixin",
-    "ClientIrisSkipBlocksSpecularMixin"
+    "ClientIrisSkipBlocksSpecularMixin",
+    "ClientSinguloArsenalJeiNullResultMixin"
   ],
   "server": [
     "ServerKryzenthRoyalArmorMixin"

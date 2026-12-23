@@ -35,6 +35,8 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.TacticalBreachingGunshotLogMixin";
     private static final String IRIS_SKIP_SPECULAR_MIXIN =
         "dev.leadandleylines.patches.mixin.ClientIrisSkipBlocksSpecularMixin";
+    private static final String SINGULO_ARSENAL_JEI_MIXIN =
+        "dev.leadandleylines.patches.mixin.ClientSinguloArsenalJeiNullResultMixin";
     private static final String APPEND_HOVER_TEXT_DESC =
         "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V";
     private static final String VERTEX_BUFFER_WRITER =
@@ -56,6 +58,7 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case TACTICAL_BREACHING_HEAT_MIXIN -> mods.getModFileById("tacz_tactical_breaching") != null;
             case TACTICAL_BREACHING_LOG_MIXIN -> mods.getModFileById("tacz_tactical_breaching") != null;
             case IRIS_SKIP_SPECULAR_MIXIN -> mods.getModFileById("iris") != null;
+            case SINGULO_ARSENAL_JEI_MIXIN -> mods.getModFileById("singulo_arsenal") != null;
             default -> true;
         };
     }
