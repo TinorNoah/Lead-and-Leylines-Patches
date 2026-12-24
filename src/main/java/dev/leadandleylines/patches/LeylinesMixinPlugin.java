@@ -37,6 +37,32 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.ClientIrisSkipBlocksSpecularMixin";
     private static final String SINGULO_ARSENAL_JEI_MIXIN =
         "dev.leadandleylines.patches.mixin.ClientSinguloArsenalJeiNullResultMixin";
+    private static final String CREATE_COLLISION_AXIS_MIXIN =
+        "dev.leadandleylines.patches.mixin.CreateCollisionAxisMixin";
+    private static final String JDT_MACHINE_DROP_MIXIN =
+        "dev.leadandleylines.patches.mixin.JustDireThingsMachineDropMixin";
+    private static final String JDT_CATCHER_MIXIN =
+        "dev.leadandleylines.patches.mixin.JustDireThingsCreatureCatcherMixin";
+    private static final String JDT_ITEM_FILTER_MIXIN =
+        "dev.leadandleylines.patches.mixin.JustDireThingsItemFilterMixin";
+    private static final String JDT_SENSOR_MIXIN =
+        "dev.leadandleylines.patches.mixin.JustDireThingsSensorLivingMixin";
+    private static final String AE2_NOT_LOADED_MIXIN =
+        "dev.leadandleylines.patches.mixin.Ae2NotLoadedMixin";
+    private static final String AE2_LOOKUP_MIXIN =
+        "dev.leadandleylines.patches.mixin.Ae2BlockEntityLookupMixin";
+    private static final String EXTENDED_AE_MATRIX_MIXIN =
+        "dev.leadandleylines.patches.mixin.ExtendedAeMatrixShapeUpdateMixin";
+    private static final String JDT_CLICKER_MIXIN =
+        "dev.leadandleylines.patches.mixin.JustDireThingsClickerSweepMixin";
+    private static final String KRYZENTH_JEI_MIXIN =
+        "dev.leadandleylines.patches.mixin.KryzenthJeiMobInfoMixin";
+    private static final String ARS_SOURCE_CAP_MIXIN =
+        "dev.leadandleylines.patches.mixin.ArsNouveauSourceCapMixin";
+    private static final String WOVER_RACE_MIXIN =
+        "dev.leadandleylines.patches.mixin.WoverNumericProviderRaceMixin";
+    private static final String ARMAGEDDON_TOOL_LOCK_MIXIN =
+        "dev.leadandleylines.patches.mixin.ArmageddonMachineToolLockMixin";
     private static final String APPEND_HOVER_TEXT_DESC =
         "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V";
     private static final String VERTEX_BUFFER_WRITER =
@@ -52,13 +78,21 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case SODIUM_VERTEX_WRITER_MIXIN -> mods.getModFileById("sodium") != null;
             case TACZ_PACK_UPGRADER_MIXIN -> mods.getModFileById("taczpackupgrader") != null;
             case KRYZENTH_ROYAL_ARMOR_MIXIN -> mods.getModFileById("kryzenth") != null;
-            case KRYZENTH_CAPE_LAYER_MIXIN -> mods.getModFileById("kryzenth") != null;
+            case KRYZENTH_CAPE_LAYER_MIXIN, KRYZENTH_JEI_MIXIN -> mods.getModFileById("kryzenth") != null;
+            case ARS_SOURCE_CAP_MIXIN -> mods.getModFileById("ars_nouveau") != null;
+            case WOVER_RACE_MIXIN -> mods.getModFileById("wover") != null;
+            case ARMAGEDDON_TOOL_LOCK_MIXIN -> mods.getModFileById("armageddon_mod") != null;
             case MORECULLING_LAZY_SHAPE_MIXIN -> mods.getModFileById("moreculling") != null;
             case PATAKOS_CONFIG_PATH_MIXIN -> mods.getModFileById("patakos_bosses") != null;
             case TACTICAL_BREACHING_HEAT_MIXIN -> mods.getModFileById("tacz_tactical_breaching") != null;
             case TACTICAL_BREACHING_LOG_MIXIN -> mods.getModFileById("tacz_tactical_breaching") != null;
             case IRIS_SKIP_SPECULAR_MIXIN -> mods.getModFileById("iris") != null;
             case SINGULO_ARSENAL_JEI_MIXIN -> mods.getModFileById("singulo_arsenal") != null;
+            case CREATE_COLLISION_AXIS_MIXIN -> mods.getModFileById("create") != null;
+            case AE2_NOT_LOADED_MIXIN, AE2_LOOKUP_MIXIN -> mods.getModFileById("ae2") != null;
+            case EXTENDED_AE_MATRIX_MIXIN -> mods.getModFileById("extendedae") != null;
+            case JDT_MACHINE_DROP_MIXIN, JDT_CATCHER_MIXIN, JDT_ITEM_FILTER_MIXIN, JDT_SENSOR_MIXIN, JDT_CLICKER_MIXIN ->
+                mods.getModFileById("justdirethings") != null;
             default -> true;
         };
     }

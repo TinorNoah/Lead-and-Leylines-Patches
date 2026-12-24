@@ -79,5 +79,19 @@ versionRange="[0.4.2]"
 ordering="NONE"
 side="CLIENT"
 
+[[dependencies.leylines_patches]]
+modId="create"
+type="optional"
+versionRange="[6.0.10]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.leylines_patches]]
+modId="justdirethings"
+type="optional"
+versionRange="[1.5.7]"
+ordering="NONE"
+side="BOTH"
+
 [[mixins]]
 config="leylines_patches.mixins.json"

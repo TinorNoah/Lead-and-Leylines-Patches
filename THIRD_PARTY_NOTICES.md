@@ -12,6 +12,12 @@
 - License: MIT
 - Absorbed and adapted into `dev.leadandleylines.patches.fluid` and `FluidThrottleServerLevelMixin` using stock defaults (`HORIZONTAL_CHUNK_RADIUS = 2`, `VERTICAL_BLOCK_RANGE = 16`, `DELAY_CHANCE = 0.50F`) with event-based player anchor tracking and no `Duplicationless` dependency.
 
+## CraftoriaCore
+- Source: https://github.com/WhitePhant0m/craftoria-core
+- Author: `WhitePhant0m` (Copyright (c) 2025 WhitePhant0m)
+- License: MIT
+- Adapted from `0.14.0` into `Ae2NotLoadedMixin`, `Ae2BlockEntityLookupMixin`, `ExtendedAeMatrixShapeUpdateMixin`, and `SourceCapTile`.
+
 ```text
 MIT License
 

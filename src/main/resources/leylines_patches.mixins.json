@@ -13,7 +13,21 @@
     "TaczPackUpgraderRecipeDirMixin",
     "PatakosBossesConfigPathMixin",
     "TacticalBreachingGunshotLogMixin",
-    "FluidThrottleServerLevelMixin"
+    "FluidThrottleServerLevelMixin",
+    "CreateCollisionAxisMixin",
+    "JustDireThingsMachineDropMixin",
+    "JustDireThingsCreatureCatcherMixin",
+    "JustDireThingsItemFilterMixin",
+    "JustDireThingsSensorLivingMixin",
+    "Ae2NotLoadedMixin",
+    "Ae2BlockEntityLookupMixin",
+    "ExtendedAeMatrixShapeUpdateMixin",
+    "JustDireThingsClickerSweepMixin",
+    "KryzenthJeiMobInfoMixin",
+    "ArsNouveauSourceCapMixin",
+    "FakePlayerHasChannelMixin",
+    "WoverNumericProviderRaceMixin",
+    "ArmageddonMachineToolLockMixin"
   ],
   "client": [
     "ClientModernIndustrializationEnchantmentLookupMixin",
