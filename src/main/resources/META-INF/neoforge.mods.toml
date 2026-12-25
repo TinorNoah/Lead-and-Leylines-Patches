@@ -80,6 +80,13 @@ ordering="NONE"
 side="CLIENT"
 
 [[dependencies.leylines_patches]]
+modId="mana_sub_zero"
+type="optional"
+versionRange="[1.0.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.leylines_patches]]
 modId="create"
 type="optional"
 versionRange="[6.0.10]"
