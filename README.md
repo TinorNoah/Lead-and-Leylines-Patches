@@ -290,7 +290,7 @@ A successful Gradle build or clean server boot proves neither that Mixin applied
 - Reported on a Prism client (`crash-2026-12-25_03.50.25-client.txt`): `NoClassDefFoundError: TransmogArmorRenderer$CapeBone` while Tooltip Overhaul drew an armor stand preview over the JEI recipe screen. `1.0.1` is the newest Mana Sub Zero on CurseForge.
 - A scan of every installed mod JAR found `TerribleWarlockArmorRenderer` as the only user of the missing class. The Abyssal Warlock renderer does not use it.
 - Gradle build passed on NeoForge `21.1.268`, compiled against the pack's pinned Mana Sub Zero, Iron's Lib, Iron's Spells, Ace's Spell Utils, and GeckoLib files.
-- **Pending live verification:** on a client, hover each Terrible Warlock piece in JEI, then wear the full set in third person and confirm the armor and cape render. No client or server launch was run.
+- **Client test:** the maintainer reported the `0.2.19` fix working in game on a separate client. No log from that session was reviewed, and no dedicated server launch was run.
 
 ## Adding a future fix
 
