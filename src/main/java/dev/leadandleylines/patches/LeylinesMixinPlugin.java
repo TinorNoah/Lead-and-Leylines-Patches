@@ -37,6 +37,8 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
         "dev.leadandleylines.patches.mixin.ClientIrisSkipBlocksSpecularMixin";
     private static final String SINGULO_ARSENAL_JEI_MIXIN =
         "dev.leadandleylines.patches.mixin.ClientSinguloArsenalJeiNullResultMixin";
+    private static final String MANA_SUB_ZERO_ARMOR_MIXIN =
+        "dev.leadandleylines.patches.mixin.ClientManaSubZeroArmorRendererMixin";
     private static final String CREATE_COLLISION_AXIS_MIXIN =
         "dev.leadandleylines.patches.mixin.CreateCollisionAxisMixin";
     private static final String JDT_MACHINE_DROP_MIXIN =
@@ -88,6 +90,7 @@ public final class LeylinesMixinPlugin implements IMixinConfigPlugin {
             case TACTICAL_BREACHING_LOG_MIXIN -> mods.getModFileById("tacz_tactical_breaching") != null;
             case IRIS_SKIP_SPECULAR_MIXIN -> mods.getModFileById("iris") != null;
             case SINGULO_ARSENAL_JEI_MIXIN -> mods.getModFileById("singulo_arsenal") != null;
+            case MANA_SUB_ZERO_ARMOR_MIXIN -> mods.getModFileById("mana_sub_zero") != null;
             case CREATE_COLLISION_AXIS_MIXIN -> mods.getModFileById("create") != null;
             case AE2_NOT_LOADED_MIXIN, AE2_LOOKUP_MIXIN -> mods.getModFileById("ae2") != null;
             case EXTENDED_AE_MATRIX_MIXIN -> mods.getModFileById("extendedae") != null;

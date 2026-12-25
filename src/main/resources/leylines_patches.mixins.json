@@ -39,7 +39,8 @@
     "ClientMoreCullingLazyShapeCacheMixin",
     "ClientTacticalBreachingHeatGuardMixin",
     "ClientIrisSkipBlocksSpecularMixin",
-    "ClientSinguloArsenalJeiNullResultMixin"
+    "ClientSinguloArsenalJeiNullResultMixin",
+    "ClientManaSubZeroArmorRendererMixin"
   ],
   "server": [
     "ServerKryzenthRoyalArmorMixin"

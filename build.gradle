@@ -61,6 +61,11 @@ dependencies {
     compileOnly 'curse.maven:construction-sticks-1156098:10062952'
     compileOnly 'curse.maven:ftb-chunks-forge-314906:10122163'
     compileOnly 'curse.maven:ftb-library-forge-404465:10116940'
+    compileOnly 'curse.maven:mana-sub-zero-1582698:10184937'
+    compileOnly 'curse.maven:irons-lib-1492763:10346678'
+    compileOnly 'curse.maven:aces-spell-utils-1299492:9300944'
+    compileOnly 'curse.maven:irons-spells-n-spellbooks-855414:10427295'
+    compileOnly 'curse.maven:geckolib-388172:9939003'
 }
 
 processResources {
